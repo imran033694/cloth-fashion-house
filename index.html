@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOIR | Premium Fashion Collective</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --accent: #c5a059;
+            --bg: #ffffff;
+            --light-grey: #f4f4f4;
+            --text: #333;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* --- Header & Nav --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(255, 255, 255, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 30px; }
+        nav ul li a {
+            text-decoration: none;
+            color: var(--primary);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        nav ul li a:hover { color: var(--accent); }
+
+        /* --- Hero --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
+                        url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin-bottom: 20px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 15px 45px;
+            background: var(--white);
+            color: var(--primary);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            transition: 0.4s;
+            border: none;
+        }
+
+        .cta-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* --- Sections --- */
+        .section { padding: 100px 8%; }
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background: var(--accent);
+            margin: 15px auto;
+        }
+
+        /* --- Shop Grid --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            background: var(--white);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover { transform: translateY(-10px); }
+
+        .img-container {
+            height: 480px;
+            overflow: hidden;
+            background: var(--light-grey);
+            margin-bottom: 15px;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .img-container img { transform: scale(1.05); }
+
+        .price { color: var(--accent); font-weight: 600; margin: 10px 0; }
+
+        .add-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* --- About & Gallery --- */
+        .about-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-text { flex: 1; min-width: 300px; }
+        .about-img { flex: 1; min-width: 300px; height: 500px; object-fit: cover; }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            height: 600px;
+        }
+        .gallery-item { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- Modal --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: white;
+            padding: 50px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 60px 8% 20px;
+            text-align: center;
+        }
+        .footer-logo { font-family: 'Playfair Display'; font-size: 28px; margin-bottom: 20px; }
+        .social-icons a { color: var(--white); margin: 0 15px; text-decoration: none; font-size: 14px; opacity: 0.8; }
+        .social-icons a:hover { opacity: 1; }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); height: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">NOIR.</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#shop">Collection</a></li>
+                <li><a href="#about">Our Story</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>ESSENTIAL LUXURY</h1>
+            <p>Sustainable. Timeless. Designed for the modern era.</p><br>
+            <a href="#shop" class="cta-btn">Explore Shop</a>
+        </div>
+    </section>
+
+    <section class="section" id="shop">
+        <h2 class="section-title">The Collection</h2>
+        <div class="grid">
+            <div class="product-card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=600&q=80" alt="Coat">
+                </div>
+                <h3>Classic Overcoat</h3>
+                <p class="price">$240.00</p>
+                <button class="add-btn" onclick="addToCart()">Add to Bag</button>
+            </div>
+            <div class="product-card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80" alt="Dress">
+                </div>
+                <h3>Silk Evening Gown</h3>
+                <p class="price">$185.00</p>
+                <button class="add-btn" onclick="addToCart()">Add to Bag</button>
+            </div>
+            <div class="product-card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80" alt="Jacket">
+                </div>
+                <h3>Linen Bomber</h3>
+                <p class="price">$120.00</p>
+                <button class="add-btn" onclick="addToCart()">Add to Bag</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="about" style="background: var(--light-grey);">
+        <div class="about-flex">
+            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80" class="about-img" alt="Studio">
+            <div class="about-text">
+                <h2 class="section-title" style="text-align: left; margin-bottom: 30px;">Our Vision</h2>
+                <p style="margin-bottom: 20px;">Founded on the principle that quality outweighs quantity. We create pieces designed to last a lifetime, using only ethically sourced materials.</p>
+                <p>Every stitch is a testament to our commitment to craftsmanship and the environment.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">The Lookbook</h2>
+        <div class="gallery-grid">
+            <img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=600&q=80" class="gallery-item" style="grid-column: span 2;" alt="Fashion 1">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" class="gallery-item" alt="Fashion 2">
+            <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=600&q=80" class="gallery-item" alt="Fashion 3">
+        </div>
+    </section>
+
+    <section class="section" id="contact" style="background: var(--light-grey);">
+        <h2 class="section-title">Contact Us</h2>
+        <div style="max-width: 600px; margin: 0 auto;">
+            <form id="contactForm">
+                <input type="text" placeholder="Name" required style="width:100%; padding:15px; margin-bottom:20px; border:none;">
+                <input type="email" placeholder="Email" required style="width:100%; padding:15px; margin-bottom:20px; border:none;">
+                <textarea placeholder="Your Message" rows="5" style="width:100%; padding:15px; margin-bottom:20px; border:none;"></textarea>
+                <button type="submit" class="cta-btn" style="width:100%; background: var(--primary); color: white;">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">NOIR.</div>
+        <div class="social-icons">
+            <a href="#">INSTAGRAM</a> | <a href="#">PINTEREST</a> | <a href="#">TWITTER</a>
+        </div>
+        <p style="margin-top: 30px; font-size: 12px; opacity: 0.6;">&copy; 2025 NOIR Collective. All rights reserved.</p>
+    </footer>
+
+    <div class="modal" id="newsletterModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 style="font-family: 'Playfair Display'; margin-bottom: 15px;">Join the Club</h2>
+            <p style="margin-bottom: 25px;">Subscribe to get 15% off your first order and early access to new drops.</p>
+            <input type="email" placeholder="Enter your email" style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd;">
+            <button class="cta-btn" style="width:100%; background: var(--primary); color: white;" onclick="closeModal()">Subscribe</button>
+        </div>
+    </div>
+
+    <script>
+        // Modal Logic
+        const modal = document.getElementById("newsletterModal");
+        const closeBtn = document.querySelector(".close-modal");
+
+        // Show modal after 3 seconds
+        window.onload = function() {
+            setTimeout(() => {
+                modal.style.display = "flex";
+            }, 3000);
+        }
+
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        closeBtn.onclick = closeModal;
+        window.onclick = function(event) {
+            if (event.target == modal) closeModal();
+        }
+
+        // Cart Logic
+        function addToCart() {
+            alert("Added to your shopping bag!");
+        }
+
+        // Form Logic
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert("Message sent successfully!");
+            this.reset();
+        });
+    </script>
+</body>
+</html>
